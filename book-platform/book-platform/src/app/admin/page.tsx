@@ -475,7 +475,7 @@ export default function AdminPage() {
                   <label className="block text-sm font-medium mb-1" style={{ color: '#94a3b8' }}>{label}</label>
                   <input
                     type={type}
-                    value={(settings as Record<string, string | number>)[key] as string || ''}
+                    value={String(settings[key as keyof typeof settings] ?? '')}
                     onChange={(e) => setSettings({ ...settings, [key]: type === 'number' ? parseInt(e.target.value) : e.target.value })}
                     className="w-full px-4 py-2 rounded-xl outline-none text-right"
                     style={{
