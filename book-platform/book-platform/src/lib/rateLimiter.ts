@@ -34,7 +34,7 @@ export function resetRateLimit(key: string): void {
 // Clean up old entries periodically
 setInterval(() => {
   const now = Date.now();
-  for (const [key, value] of attempts.entries()) {
+  for (const [key, value] of Array.from(attempts.entries())) {
     if (value.resetAt < now) {
       attempts.delete(key);
     }
